@@ -230,35 +230,44 @@ class TestBackstagePasses:
         assert item.quality == 25
 
 
-# ─── Conjured Mana Cake (current buggy behavior) ─────────────────────────────
+# ─── Conjured Mana Cake ──────────────────────────────────────────────────────
 
 class TestConjuredManaCake:
-    """
-    BUG: Conjured items should degrade twice as fast as normal items,
-    but the current code has no special case for the 'Conjured' category.
-    These tests lock in the current (wrong) -1/day behavior.
-    """
+    """Conjured items degrade twice as fast as normal: -2/day, -4/day after expiry."""
 
-    def test_quality_decreases_by_one_before_expiry(self):
+    def test_quality_decreases_by_two_before_expiry(self):
         item = Item("Conjured Mana Cake", sell_in=3, quality=6)
         run_days([item])
         assert item.sell_in == 2
-        assert item.quality == 5
+        assert item.quality == 4
 
-    def test_quality_decreases_by_two_on_expiry_day(self):
+    def test_quality_decreases_by_four_on_expiry_day(self):
+        # sell_in=0: -2 in top block, sell_in→-1, then -2 again post-expiry
         item = Item("Conjured Mana Cake", sell_in=0, quality=6)
         run_days([item])
         assert item.sell_in == -1
-        assert item.quality == 4
+        assert item.quality == 2
 
-    def test_quality_floor_is_zero(self):
-        item = Item("Conjured Mana Cake", sell_in=3, quality=0)
+    def test_quality_decreases_by_four_after_expiry(self):
+        item = Item("Conjured Mana Cake", sell_in=-1, quality=6)
+        run_days([item])
+        assert item.sell_in == -2
+        assert item.quality == 2
+
+    def test_quality_floor_before_expiry(self):
+        item = Item("Conjured Mana Cake", sell_in=3, quality=1)
         run_days([item])
         assert item.quality == 0
 
-    def test_multi_day_matches_fixture(self):
+    def test_quality_floor_after_expiry(self):
+        # -2 top block → 1, sell_in→-2, -2 post-expiry clamped → 0
+        item = Item("Conjured Mana Cake", sell_in=-1, quality=3)
+        run_days([item])
+        assert item.quality == 0
+
+    def test_multi_day_progression(self):
         item = Item("Conjured Mana Cake", sell_in=3, quality=6)
         run_days([item], days=4)
-        # Day1: 2,5 | Day2: 1,4 | Day3: 0,3 | Day4: -1,1
+        # Day1: 2,4 | Day2: 1,2 | Day3: 0,0 | Day4: -1,0 (floor)
         assert item.sell_in == -1
-        assert item.quality == 1
+        assert item.quality == 0

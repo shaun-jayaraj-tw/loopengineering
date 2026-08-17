@@ -35,10 +35,18 @@ def _update_normal(item):
         item.quality = _clamp(item.quality - 1)
 
 
+def _update_conjured(item):
+    item.quality = _clamp(item.quality - 2)
+    item.sell_in -= 1
+    if item.sell_in < 0:
+        item.quality = _clamp(item.quality - 2)
+
+
 _UPDATERS = {
     "Sulfuras, Hand of Ragnaros": _update_sulfuras,
     "Aged Brie": _update_aged_brie,
     "Backstage passes to a TAFKAL80ETC concert": _update_backstage_pass,
+    "Conjured Mana Cake": _update_conjured,
 }
 
 

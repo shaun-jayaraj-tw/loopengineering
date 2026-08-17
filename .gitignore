@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.coverage
+.cache
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# IDE
+.idea/
+.vs/
+*.iml
+*.sln.DotSettings.user
+
+# Build artifacts (C#, Java, Go, etc.)
+bin/
+obj/
+vendor/
+target/
+
+# Approval test artefacts
+**/*.received.*

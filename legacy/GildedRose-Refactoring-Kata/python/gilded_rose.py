@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 
 
+def _clamp(value, lo=0, hi=50):
+    return max(lo, min(hi, value))
+
+
 def _update_sulfuras(item):
     pass  # quality and sell_in are permanently frozen
 
 
 def _update_aged_brie(item):
-    item.quality = min(50, item.quality + 1)
+    item.quality = _clamp(item.quality + 1)
     item.sell_in -= 1
     if item.sell_in < 0:
-        item.quality = min(50, item.quality + 1)
+        item.quality = _clamp(item.quality + 1)
 
 
 def _update_backstage_pass(item):
@@ -18,10 +22,24 @@ def _update_backstage_pass(item):
         bonus += 1
     if item.sell_in < 6:
         bonus += 1
-    item.quality = min(50, item.quality + bonus)
+    item.quality = _clamp(item.quality + bonus)
     item.sell_in -= 1
     if item.sell_in < 0:
         item.quality = 0
+
+
+def _update_normal(item):
+    item.quality = _clamp(item.quality - 1)
+    item.sell_in -= 1
+    if item.sell_in < 0:
+        item.quality = _clamp(item.quality - 1)
+
+
+_UPDATERS = {
+    "Sulfuras, Hand of Ragnaros": _update_sulfuras,
+    "Aged Brie": _update_aged_brie,
+    "Backstage passes to a TAFKAL80ETC concert": _update_backstage_pass,
+}
 
 
 class GildedRose(object):
@@ -31,23 +49,8 @@ class GildedRose(object):
 
     def update_quality(self):
         for item in self.items:
-            if item.name == "Sulfuras, Hand of Ragnaros":
-                _update_sulfuras(item)
-                continue
-            if item.name == "Aged Brie":
-                _update_aged_brie(item)
-                continue
-            if item.name == "Backstage passes to a TAFKAL80ETC concert":
-                _update_backstage_pass(item)
-                continue
-
-            # Normal items (including Conjured — currently treated as normal)
-            if item.quality > 0:
-                item.quality = item.quality - 1
-            item.sell_in = item.sell_in - 1
-            if item.sell_in < 0:
-                if item.quality > 0:
-                    item.quality = item.quality - 1
+            updater = _UPDATERS.get(item.name, _update_normal)
+            updater(item)
 
 
 class Item:

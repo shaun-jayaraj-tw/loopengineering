@@ -1,0 +1,27 @@
+# LangChain + providers you import
+langchain==0.3.27
+langchain-core==0.3.76
+langchain-community==0.3.29
+langchain-ollama==0.3.8
+langchain-openai==0.3.33
+langchain-experimental==0.3.4
+faiss-cpu==1.12.0
+
+# Data / viz used in notebooks & code
+pandas==2.3.2
+matplotlib==3.10.6
+nltk==3.9.1
+networkx==3.5
+
+# Graph + viz you've referenced earlier (keep if still used)
+rdflib==7.1.4
+pyvis==0.3.2
+
+# Config / cloud you said you need
+python-dotenv==1.1.1
+azure-cosmos==4.9.0
+
+# You import these directly (mark them explicit)
+pydantic==2.11.9
+requests==2.32.5
+json_repair==0.50.1

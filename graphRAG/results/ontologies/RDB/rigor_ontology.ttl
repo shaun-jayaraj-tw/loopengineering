@@ -1,0 +1,1179 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/ontology#GrantPayment> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/grant_payment> .
+
+<http://example.org/ontology#OrganisationalCriterion> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/OrganisationalCriterion> .
+
+<http://example.org/ontology#admissibleProjects> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/admissible_projects> .
+
+<http://example.org/ontology#aiReviewState> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/ai_review_state> .
+
+<http://example.org/ontology#applicationCodename> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/codename> .
+
+<http://example.org/ontology#applicationId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/id> .
+
+<http://example.org/ontology#applicationState> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/state> .
+
+<http://example.org/ontology#applicationTitle> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/title> .
+
+<http://example.org/ontology#approvedGrantAmount> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/approved_grant_amount> .
+
+<http://example.org/ontology#assistantId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/assistant_id> .
+
+<http://example.org/ontology#belongsToApplication> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile> ;
+    rdfs:range <http://example.org/ontology#granter_application> ;
+    prov:wasDerivedFrom <http://provenance.example.org/granter_applicationfile/foreign_key_application_id> .
+
+<http://example.org/ontology#belongsToCompany> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterCompanyFile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#GranterCompany>,
+        <http://example.org/ontology#granter_company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/relationship>,
+        <http://example.org/provenance/granter_matchcheck/belongs_to_company> .
+
+<http://example.org/ontology#belongsToCompanyMemory> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granterCompanyMemory>,
+        <http://example.org/ontology#granter_companymemory> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/belongs_to_company_memory> .
+
+<http://example.org/ontology#belongsToConsortium> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granterConsortium>,
+        <http://example.org/ontology#granter_consortium> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/belongs_to_consortium> .
+
+<http://example.org/ontology#belongsToDocumentType> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range <http://example.org/ontology#granter_doctype> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/relationship>,
+        <http://provenance.example.org/granter_applicationfile/foreign_key_document_type_id> .
+
+<http://example.org/ontology#belongsToGeneralOpportunityFile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granterGeneralOpportunityFile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/belongs_to_general_opportunity_file> .
+
+<http://example.org/ontology#belongsToOpportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterGeneralOpportunityFile>,
+        <http://example.org/ontology#GranterOpportunityFile>,
+        <http://example.org/ontology#granter_eligibilitycriteria>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity>,
+        <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_eligibilitycriteria/belongs_to_opportunity>,
+        <http://example.org/provenance/granter_generalopportunityfile/belongsToOpportunity>,
+        <http://example.org/provenance/granter_opportunityfile/belongsToOpportunity>,
+        <http://example.org/provenance/granter_timeline/belongsToOpportunity> .
+
+<http://example.org/ontology#belongsToOpportunityFile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunityfile> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunityfile/belongsToOpportunity> .
+
+<http://example.org/ontology#belongs_to_company> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/belongs_to_company>,
+        <http://example.org/provenance/granter_matchcheck/company> .
+
+<http://example.org/ontology#belongs_to_companymemory> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companymemory> ;
+    rdfs:range <http://example.org/ontology#granter_company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/company> .
+
+<http://example.org/ontology#belongs_to_eligibilitycriteria> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_eligibilitycriteria> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck/eligibilitycriteria> .
+
+<http://example.org/ontology#belongs_to_granter_opportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunityfile> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/belongs_to_granter_opportunity> .
+
+<http://example.org/ontology#belongs_to_opportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/belongs_to_opportunity> .
+
+<http://example.org/ontology#career_purpose_criterion> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Criterion> ;
+    prov:wasDerivedFrom <http://example.org/provenance/career_purpose_criterion> .
+
+<http://example.org/ontology#codename> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/codename> .
+
+<http://example.org/ontology#companyId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication>,
+        <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/company_id>,
+        <http://example.org/provenance/granter_consortiumpartner/company_id> .
+
+<http://example.org/ontology#consortiumId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication>,
+        <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/consortium_id>,
+        <http://example.org/provenance/granter_consortiumpartner/consortium_id> .
+
+<http://example.org/ontology#coverImage> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:anyURI ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/cover_image> .
+
+<http://example.org/ontology#crawlerDataId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/crawler_data_id> .
+
+<http://example.org/ontology#createdAt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication>,
+        <http://example.org/ontology#GranterPartner>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/created_at>,
+        <http://example.org/provenance/granter_consortiumpartner/created_at>,
+        <http://example.org/provenance/granter_opportunity/created_at> .
+
+<http://example.org/ontology#created_by> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granter_profile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/created_by> .
+
+<http://example.org/ontology#criterion> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/criterion> .
+
+<http://example.org/ontology#criterion_description> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Criterion> ;
+    prov:wasDerivedFrom <http://example.org/provenance/criterion_description> .
+
+<http://example.org/ontology#currency> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/currency> .
+
+<http://example.org/ontology#description> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/description> .
+
+<http://example.org/ontology#difficultyLevel> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/difficulty_level> .
+
+<http://example.org/ontology#difficultyLevelFundamentation> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/difficulty_level_fundamentation> .
+
+<http://example.org/ontology#eligibilityCriteria> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/eligibility_criteria> .
+
+<http://example.org/ontology#eligibleExpenses> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/eligible_expenses> .
+
+<http://example.org/ontology#expectedSuccessRate> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/expected_success_rate> .
+
+<http://example.org/ontology#feValue> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/fe_value> .
+
+<http://example.org/ontology#financialInformation> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/financial_information> .
+
+<http://example.org/ontology#financingRate> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/financing_rate> .
+
+<http://example.org/ontology#forceClosingSoon> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/force_closing_soon> .
+
+<http://example.org/ontology#formQuestions> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/form_questions> .
+
+<http://example.org/ontology#freeApplications> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/free_applications> .
+
+<http://example.org/ontology#funded_by> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#Project> ;
+    rdfs:range <http://example.org/ontology#Grant> ;
+    prov:wasDerivedFrom <http://example.org/provenance/funded_by> .
+
+<http://example.org/ontology#funding_scheme_criteria> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/funding_scheme_criteria> .
+
+<http://example.org/ontology#granterCompany> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_company> .
+
+<http://example.org/ontology#granterPartnerType> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype> .
+
+<http://example.org/ontology#granter_applications> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_applications> .
+
+<http://example.org/ontology#granter_consortium_column> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/column_name> .
+
+<http://example.org/ontology#granter_opportunityfiles> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunityfiles> .
+
+<http://example.org/ontology#grouped_in_matchgroup> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_matchgroup> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck/matchgroup> .
+
+<http://example.org/ontology#hasApplication> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granterApplication> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/has_application> .
+
+<http://example.org/ontology#hasApplicationFile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range <http://example.org/ontology#GranterApplicationFile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/has_application_file> .
+
+<http://example.org/ontology#hasAssociatedEligibilities> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granter_eligibilitycriteria> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/hasEligibilities>,
+        <http://example.org/provenance/granter_opportunity/hasEligibilities> .
+
+<http://example.org/ontology#hasAssociatedFiles> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granter_opportunityfile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/hasFiles> .
+
+<http://example.org/ontology#hasAssociatedOpportunityFiles> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range <http://example.org/ontology#granter_opportunityfile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/hasOpportunityFiles> .
+
+<http://example.org/ontology#hasAssociatedTimelines> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granter_timeline> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/hasTimelines>,
+        <http://example.org/provenance/granter_opportunity/hasTimelines> .
+
+<http://example.org/ontology#hasColumnCreatedAt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterOpportunityFile>,
+        <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_created_at>,
+        <http://example.org/provenance/granter_opportunityfile/column_created_at> .
+
+<http://example.org/ontology#hasColumnDescription> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description> .
+
+<http://example.org/ontology#hasColumnDescriptionEn> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description_en> .
+
+<http://example.org/ontology#hasColumnDescriptionPt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description_pt> .
+
+<http://example.org/ontology#hasColumnId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterOpportunityFile>,
+        <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunityfile/column_id>,
+        <http://provenance.example.org/granter_companyfile/column_id> .
+
+<http://example.org/ontology#hasColumnIdForCompanyFile> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterCompanyFile>,
+        <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_id>,
+        <http://provenance.example.org/granter_companyfile/column_id> .
+
+<http://example.org/ontology#hasColumnIdForConsortiumPartType> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterConsortiumPartType>,
+        <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_id>,
+        <http://provenance.example.org/granter_consortiumpartnertype/column_id> .
+
+<http://example.org/ontology#hasColumnIdForGeneralOpportunityFile> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterGeneralOpportunityFile>,
+        <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/column_id>,
+        <http://provenance.example.org/granter_generalopportunityfile/column_id> .
+
+<http://example.org/ontology#hasColumnIdForGeneralOpportunityFileOpportunities> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities/generalopportunityfile_id_column> .
+
+<http://example.org/ontology#hasColumnName> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_name> .
+
+<http://example.org/ontology#hasColumnOpportunityId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterGeneralOpportunityFile>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/opportunity_id_column>,
+        <http://example.org/provenance/granter_generalopportunityfile_opportunities/opportunity_id_column> .
+
+<http://example.org/ontology#hasColumnTitle> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title> .
+
+<http://example.org/ontology#hasColumnTitleEn> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title_en> .
+
+<http://example.org/ontology#hasColumnTitlePt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title_pt> .
+
+<http://example.org/ontology#hasColumnType> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_type> .
+
+<http://example.org/ontology#hasColumnUpdatedAt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterOpportunityFile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_updated_at>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_updated_at>,
+        <http://example.org/provenance/granter_opportunityfile/column_updated_at> .
+
+<http://example.org/ontology#hasCompany> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range <http://example.org/ontology#GranterCompany> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/has_company> .
+
+<http://example.org/ontology#hasEligibilityCriteria> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterOpportunity> ;
+    rdfs:range <http://example.org/ontology#GranterEligibilityCriteria> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/has_eligibility_criteria> .
+
+<http://example.org/ontology#hasFile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#granterOpportunityFile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/has_file> .
+
+<http://example.org/ontology#hasForeignKeyOpportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterConsortium> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/foreign_key_opportunity> .
+
+<http://example.org/ontology#hasIdentifier> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/id> .
+
+<http://example.org/ontology#hasMatchCheck> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_eligibilitycriteria> ;
+    rdfs:range <http://example.org/ontology#granter_matchcheck> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_eligibilitycriteria/has_matchcheck> .
+
+<http://example.org/ontology#hasMatchGroup> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_matchgroup> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck/has_matchgroup> .
+
+<http://example.org/ontology#hasOpportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/has_opportunity> .
+
+<http://example.org/ontology#hasOpportunityId> a owl:DatatypeProperty,
+        owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterConsortium>,
+        <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity>,
+        xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/opportunity_id>,
+        <http://example.org/provenance/granter_generalopportunityfile_opportunities/generalopportunityfile_id_column> .
+
+<http://example.org/ontology#hasOpportunityIdObject> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/opportunity_id> .
+
+<http://example.org/ontology#hasPartnerDescription> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/partner_description> .
+
+<http://example.org/ontology#hasPrimaryKeyId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterConsortium> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/id> .
+
+<http://example.org/ontology#hasProvenance> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range prov:Entity ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/hasProvenance> .
+
+<http://example.org/ontology#hasTimeline> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterOpportunity>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#GranterTimeline>,
+        <http://example.org/ontology#granterTimeline> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/has_timeline> .
+
+<http://example.org/ontology#has_career_stage> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#CareerPurposeCriterion> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/career_stage> .
+
+<http://example.org/ontology#has_column_codename> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_codename>,
+        <http://example.org/provenance/granter_consortiumpartnertype/column_codename>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_codename> .
+
+<http://example.org/ontology#has_column_company_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_company_id> .
+
+<http://example.org/ontology#has_column_conortiumpartnertype_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortiumpartnertype> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_conortiumpartnertype_id> .
+
+<http://example.org/ontology#has_column_consortium_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortiumpartnertype> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_consortium_id> .
+
+<http://example.org/ontology#has_column_created_at> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_created_at>,
+        <http://example.org/provenance/granter_consortiumpartnertype/column_created_at>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_created_at>,
+        <http://example.org/provenance/granter_timeline/column_created_at>,
+        <http://provenance.example.org/granter_applicationfile/column_created_at> .
+
+<http://example.org/ontology#has_column_date> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:date ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_timeline/column_date> .
+
+<http://example.org/ontology#has_column_description> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description>,
+        <http://example.org/provenance/granter_timeline/column_description> .
+
+<http://example.org/ontology#has_column_description_en> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description_en> .
+
+<http://example.org/ontology#has_column_description_pt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_description_pt> .
+
+<http://example.org/ontology#has_column_document_type_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_document_type_id> .
+
+<http://example.org/ontology#has_column_generalopportunityfile_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities/generalopportunityfile_id_column> .
+
+<http://example.org/ontology#has_column_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_consortiumpartnertype>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_generalopportunityfile_opportunities>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_id>,
+        <http://example.org/provenance/granter_consortiumpartnertype/column_id>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_id>,
+        <http://example.org/provenance/granter_generalopportunityfile_opportunities/id_column>,
+        <http://example.org/provenance/granter_timeline/column_id>,
+        <http://provenance.example.org/granter_applicationfile/column_id> .
+
+<http://example.org/ontology#has_column_id_for_companyfile> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_id> .
+
+<http://example.org/ontology#has_column_id_for_consortium_part_type> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_id> .
+
+<http://example.org/ontology#has_column_id_for_general_opportunity_file> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/column_id> .
+
+<http://example.org/ontology#has_column_is_prediction> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_timeline/column_is_prediction> .
+
+<http://example.org/ontology#has_column_name> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_eligibilitycriteria>,
+        <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_name>,
+        <http://example.org/provenance/granter_companymemory/column_name>,
+        <http://example.org/provenance/granter_eligibilitycriteria/column_name>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_name>,
+        <http://provenance.example.org/granter_applicationfile/column_name> .
+
+<http://example.org/ontology#has_column_opportunity_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile_opportunities>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities/opportunity_id_column>,
+        <http://example.org/provenance/granter_timeline/column_opportunity_id> .
+
+<http://example.org/ontology#has_column_time> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:time ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_timeline/column_time> .
+
+<http://example.org/ontology#has_column_time_diff> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_timeline/column_time_diff> .
+
+<http://example.org/ontology#has_column_title> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title>,
+        <http://example.org/provenance/granter_timeline/column_title> .
+
+<http://example.org/ontology#has_column_title_en> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title_en> .
+
+<http://example.org/ontology#has_column_title_pt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/column_title_pt> .
+
+<http://example.org/ontology#has_column_type> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_type>,
+        <http://example.org/provenance/granter_consortiumpartnertype/column_type>,
+        <http://example.org/provenance/granter_timeline/column_type> .
+
+<http://example.org/ontology#has_column_updated_at> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_consortium_part_type>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_timeline> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_updated_at>,
+        <http://example.org/provenance/granter_consortiumpartnertype/column_updated_at>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_updated_at>,
+        <http://example.org/provenance/granter_timeline/column_updated_at>,
+        <http://provenance.example.org/granter_applicationfile/column_updated_at> .
+
+<http://example.org/ontology#has_column_uploaded_by_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_uploaded_by_id> .
+
+<http://example.org/ontology#has_column_uploaded_file> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_uploaded_file>,
+        <http://example.org/provenance/granter_generalopportunityfile/column_uploaded_file> .
+
+<http://example.org/ontology#has_column_vector_indexed> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/column_vector_indexed> .
+
+<http://example.org/ontology#has_content> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companymemory> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/content> .
+
+<http://example.org/ontology#has_created_at> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/created_at>,
+        <http://example.org/provenance/granter_consortium/created_at>,
+        <http://example.org/provenance/granter_matchgroup/created_at> .
+
+<http://example.org/ontology#has_description> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_eligibilitycriteria> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_eligibilitycriteria/description> .
+
+<http://example.org/ontology#has_eligibility_requirements> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#Criterion> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/criterion_eligibility> .
+
+<http://example.org/ontology#has_foreign_key_opportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/opportunity_id_fk> .
+
+<http://example.org/ontology#has_fundamentation> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup/fundamentation> .
+
+<http://example.org/ontology#has_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup/id> .
+
+<http://example.org/ontology#has_opportunity_id> a owl:DatatypeProperty,
+        owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_eligibilitycriteria> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity>,
+        xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/opportunity_id>,
+        <http://example.org/provenance/granter_eligibilitycriteria/opportunity_id> .
+
+<http://example.org/ontology#has_primary_key_id> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/id> .
+
+<http://example.org/ontology#has_project_description> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/project_description> .
+
+<http://example.org/ontology#has_provenance> a owl:DatatypeProperty,
+        owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile_opportunities>,
+        <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:string,
+        prov:Entity ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities>,
+        <http://example.org/provenance/granter_matchgroup/provenance> .
+
+<http://example.org/ontology#has_semantic_description> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#Criterion> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/criterion_description> .
+
+<http://example.org/ontology#has_state> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/state> .
+
+<http://example.org/ontology#has_status> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup/status> .
+
+<http://example.org/ontology#has_text_snippet> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companymemory> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/snippet> .
+
+<http://example.org/ontology#has_type> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile>,
+        <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/type>,
+        <http://provenance.example.org/granter_applicationfile/column_type> .
+
+<http://example.org/ontology#has_updated_at> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_companymemory>,
+        <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_generalopportunityfile>,
+        <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/updated_at>,
+        <http://example.org/provenance/granter_consortium/updated_at>,
+        <http://example.org/provenance/granter_matchgroup/updated_at> .
+
+<http://example.org/ontology#has_uploaded_file> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://provenance.example.org/granter_applicationfile/column_uploaded_file> .
+
+<http://example.org/ontology#has_vector_indexed> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile>,
+        <http://example.org/ontology#granter_companymemory> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory/vector_indexed> .
+
+<http://example.org/ontology#initialSummary> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/initial_summary> .
+
+<http://example.org/ontology#internalSubmission> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/internal_submission> .
+
+<http://example.org/ontology#lastEmailPush> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/last_email_push> .
+
+<http://example.org/ontology#lastEmailReminder> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/last_email_reminder> .
+
+<http://example.org/ontology#location> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/location> .
+
+<http://example.org/ontology#matchesCriteria> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_eligibilitycriteria> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck/matches_criteria> .
+
+<http://example.org/ontology#name> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/name> .
+
+<http://example.org/ontology#opportunityId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/opportunity_id> .
+
+<http://example.org/ontology#otherData> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/other_data> .
+
+<http://example.org/ontology#partOfMatchGroup> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchcheck> ;
+    rdfs:range <http://example.org/ontology#granter_matchgroup> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck/part_of_matchgroup> .
+
+<http://example.org/ontology#partnerDescription> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/partner_description> .
+
+<http://example.org/ontology#partnerTypeId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/partner_type_id> .
+
+<http://example.org/ontology#prepTime> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/prep_time> .
+
+<http://example.org/ontology#pricingOption> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/pricing_option> .
+
+<http://example.org/ontology#profileCreatorId> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/profile_creator_id> .
+
+<http://example.org/ontology#projectDurationMonths> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:integer ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/project_duration_months> .
+
+<http://example.org/ontology#projectMaxValue> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/project_max_value> .
+
+<http://example.org/ontology#projectMinValue> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/project_min_value> .
+
+<http://example.org/ontology#provenanceContext> a owl:AnnotationProperty ;
+    rdfs:label "Provenance Context"@en ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/context> .
+
+<http://example.org/ontology#provenanceForCompanyFile> a prov:Entity ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/source/granter_companyfile> .
+
+<http://example.org/ontology#providesContextAcrossMultipleOpportunities> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterGeneralOpportunityFile> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/providesContext> .
+
+<http://example.org/ontology#recipient> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GrantShare> ;
+    rdfs:range <http://example.org/ontology#Organization> ;
+    prov:wasDerivedFrom <http://example.org/provenance/recipient> .
+
+<http://example.org/ontology#relatedToAgencyIdentifier> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range <http://example.org/ontology#agency_identifier> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/relatedToAgencyIdentifier> .
+
+<http://example.org/ontology#relatedToGeographicCriterion> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range <http://example.org/ontology#GeographicCriterion> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/relatedToGeographicCriterion> .
+
+<http://example.org/ontology#relatedToGridID> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range <http://example.org/ontology#grid_id> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/relatedToGridID> .
+
+<http://example.org/ontology#relatedToOpportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterGeneralOpportunityFile>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range <http://example.org/ontology#GranterOpportunity>,
+        <http://example.org/ontology#granter_timeline> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/relatedToOpportunity>,
+        <http://example.org/provenance/granter_opportunity/hasTimeline> .
+
+<http://example.org/ontology#relatedToPersonLocation> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile> ;
+    rdfs:range <http://example.org/ontology#person_location> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile/relatedToPersonLocation> .
+
+<http://example.org/ontology#relatedToTable> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_company>,
+        <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range <http://example.org/ontology#RelatedTable> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_company/related_table>,
+        <http://example.org/provenance/granter_companyfile/related_table> .
+
+<http://example.org/ontology#relatesToCompany> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range <http://example.org/ontology#GranterCompany> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/relates_to_company> .
+
+<http://example.org/ontology#relatesToConsortium> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range <http://example.org/ontology#GranterConsortium> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/relates_to_consortium> .
+
+<http://example.org/ontology#relatesToPartnerType> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#GranterPartner> ;
+    rdfs:range <http://example.org/ontology#GranterPartnerType> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner/relates_to_partner_type> .
+
+<http://example.org/ontology#relates_to_company> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range <http://example.org/ontology#granter_company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup/company> .
+
+<http://example.org/ontology#relates_to_granter_opportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium>,
+        <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium/foreign_key_opportunity>,
+        <http://example.org/provenance/granter_generalopportunityfile_opportunities/relates_to_granter_opportunity> .
+
+<http://example.org/ontology#relates_to_granter_opportunityfile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_generalopportunityfile_opportunities> ;
+    rdfs:range <http://example.org/ontology#granter_opportunityfile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities/relates_to_granter_opportunityfile> .
+
+<http://example.org/ontology#relates_to_opportunity> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_matchgroup> ;
+    rdfs:range <http://example.org/ontology#granter_opportunity> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup/opportunity> .
+
+<http://example.org/ontology#relates_to_table> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_consortium_part_type> ;
+    rdfs:range <http://example.org/ontology#RelatedTable> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype/fk_column> .
+
+<http://example.org/ontology#residence_country> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#person_location> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/person_location/country> .
+
+<http://example.org/ontology#saleConfirmed> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/sale_confirmed> .
+
+<http://example.org/ontology#smallCoverImage> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:anyURI ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/small_cover_image> .
+
+<http://example.org/ontology#state> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/state> .
+
+<http://example.org/ontology#successFee> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/success_fee>,
+        <http://example.org/provenance/granter_opportunity/success_fee> .
+
+<http://example.org/ontology#successPaymentAmount> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/success_payment_amount> .
+
+<http://example.org/ontology#tagsFundamentation> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/tags_fundamentation> .
+
+<http://example.org/ontology#targets_audience> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#Criterion> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/criterion_targets> .
+
+<http://example.org/ontology#type> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/type> .
+
+<http://example.org/ontology#updatedAt> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication>,
+        <http://example.org/ontology#GranterPartner>,
+        <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:dateTime ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/updated_at>,
+        <http://example.org/provenance/granter_consortiumpartner/updated_at>,
+        <http://example.org/provenance/granter_opportunity/updated_at> .
+
+<http://example.org/ontology#upfrontFee> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/upfront_fee> .
+
+<http://example.org/ontology#upfrontPaymentAmount> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:decimal ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/upfront_payment_amount> .
+
+<http://example.org/ontology#uploadedByProfile> a owl:ObjectProperty ;
+    rdfs:domain <http://example.org/ontology#granter_companyfile> ;
+    rdfs:range <http://example.org/ontology#granter_profile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile/relationship> .
+
+<http://example.org/ontology#url> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_opportunity> ;
+    rdfs:range xsd:anyURI ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity/url> .
+
+<http://example.org/ontology#vector_indexed> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#granter_applicationfile> ;
+    rdfs:range xsd:boolean ;
+    prov:wasDerivedFrom <http://provenance.example.org/granter_applicationfile/column_vector_indexed> .
+
+<http://example.org/ontology#writerMode> a owl:DatatypeProperty ;
+    rdfs:domain <http://example.org/ontology#GranterApplication> ;
+    rdfs:range xsd:string ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application/writer_mode> .
+
+<http://example.org/ontology#GeographicCriterion> a owl:Class .
+
+<http://example.org/ontology#Grant> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/grant> .
+
+<http://example.org/ontology#GrantShare> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/grant_share> .
+
+<http://example.org/ontology#GranterApplicationFile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_applicationfile> .
+
+<http://example.org/ontology#agency_identifier> a owl:Class .
+
+<http://example.org/ontology#granterCompanyMemory> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory> .
+
+<http://example.org/ontology#granterConsortium> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium> .
+
+<http://example.org/ontology#grid_id> a owl:Class .
+
+<http://example.org/ontology#Company> a owl:Class .
+
+<http://example.org/ontology#GranterCompanyFile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile> .
+
+<http://example.org/ontology#RelatedTable> a owl:Class ;
+    rdfs:label "Related Table"@en ;
+    prov:wasDerivedFrom <http://example.org/provenance/related_table> .
+
+<http://example.org/ontology#granter_profile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_profile> .
+
+<http://example.org/ontology#person_location> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Criterion> ;
+    prov:wasDerivedFrom <http://example.org/provenance/person_location> .
+
+<http://example.org/ontology#GranterCompany> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_company> .
+
+<http://example.org/ontology#GranterOpportunityFile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunityfile> .
+
+<http://example.org/ontology#GranterGeneralOpportunityFile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile> .
+
+<http://example.org/ontology#granter_company> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_company> .
+
+<http://example.org/ontology#Criterion> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/Criterion> .
+
+<http://example.org/ontology#GranterOpportunity> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity> .
+
+<http://example.org/ontology#granter_eligibilitycriteria> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Criterion> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_eligibilitycriteria> .
+
+<http://example.org/ontology#granter_matchcheck> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#owl:Thing> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchcheck> .
+
+<http://example.org/ontology#granter_applicationfile> a owl:Class ;
+    prov:wasDerivedFrom <http://provenance.example.org/granter_applicationfile> .
+
+<http://example.org/ontology#granter_generalopportunityfile_opportunities> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#granter_generalopportunityfile> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile_opportunities> .
+
+<http://example.org/ontology#GranterPartner> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartner> .
+
+<http://example.org/ontology#granter_companymemory> a owl:Class ;
+    rdfs:subClassOf <http://example.org/ontology#Company> ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companymemory> .
+
+<http://example.org/ontology#granter_matchgroup> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_matchgroup> .
+
+<http://example.org/ontology#granter_consortium> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortium> .
+
+<http://example.org/ontology#granter_timeline> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_timeline> .
+
+<http://example.org/ontology#granter_consortium_part_type> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_consortiumpartnertype> .
+
+<http://example.org/ontology#granter_generalopportunityfile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_generalopportunityfile> .
+
+<http://example.org/ontology#GranterApplication> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_application> .
+
+<http://example.org/ontology#granter_companyfile> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_companyfile> .
+
+<http://example.org/ontology#granter_opportunity> a owl:Class ;
+    prov:wasDerivedFrom <http://example.org/provenance/granter_opportunity> .
+
